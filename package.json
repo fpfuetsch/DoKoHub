@@ -32,7 +32,7 @@
 		"@sveltejs/vite-plugin-svelte": "^7.3.2",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/node": "^26",
-		"@vite-pwa/sveltekit": "^2.0.5",
+		"@vite-pwa/sveltekit": "^2.0.6",
 		"drizzle-zod": "^0.8.3",
 		"flowbite": "^4.0.2",
 		"flowbite-svelte": "^1.33.1",
