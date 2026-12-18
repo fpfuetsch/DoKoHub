@@ -29,7 +29,7 @@
 		"@sveltejs/adapter-auto": "^8.0.1",
 		"@sveltejs/adapter-node": "^6.0.6",
 		"@sveltejs/kit": "^3.4.0",
-		"@sveltejs/vite-plugin-svelte": "^7.3.2",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/node": "^26",
 		"@vite-pwa/sveltekit": "^2.0.6",
