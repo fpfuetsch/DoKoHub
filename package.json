@@ -24,7 +24,7 @@
 		"db:studio": "drizzle-kit studio"
 	},
 	"devDependencies": {
-		"@castlenine/svelte-qrcode": "^2.3.0",
+		"@castlenine/svelte-qrcode": "^4.0.2",
 		"@electric-sql/pglite": "^0.5.16",
 		"@sveltejs/adapter-auto": "^8.0.1",
 		"@sveltejs/adapter-node": "^6.0.6",
