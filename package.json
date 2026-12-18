@@ -46,7 +46,7 @@
 		"tailwindcss": "^4.3.5",
 		"typescript": "^6.0.3",
 		"vite": "^8.4.4",
-		"vitest": "^5.0.5"
+		"vitest": "^5.1.2"
 	},
 	"dependencies": {
 		"arctic": "^3.7.0",
