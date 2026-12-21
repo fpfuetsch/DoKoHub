@@ -201,8 +201,9 @@
 					<span
 						class="trophy-rain"
 						style={`left: ${drop.left}; animation-delay: ${drop.delay}; animation-duration: ${drop.duration}; font-size: ${drop.size};`}
-						>🏆</span
 					>
+						🏆
+					</span>
 				{/each}
 			</div>
 		{/if}
@@ -254,8 +255,9 @@
 					/>
 					<span
 						class="pointer-events-none absolute text-base font-semibold text-gray-700 dark:text-gray-200"
-						>{awardCeremonyCountdown}s</span
 					>
+						{awardCeremonyCountdown}s
+					</span>
 				</div>
 			{/if}
 		</div>

@@ -26,18 +26,18 @@
 				bearbeitet werden.
 			</p>
 			<div class="mt-3 flex justify-end">
-				<Button type="button" color="primary" class="px-4 py-2" onclick={onStartAwardCeremony}
-					>Siegerehrung starten</Button
-				>
+				<Button type="button" color="primary" class="px-4 py-2" onclick={onStartAwardCeremony}>
+					Siegerehrung starten
+				</Button>
 			</div>
 			<form
 				method="POST"
 				action={`/groups/${groupId}/games/${gameId}?/finish`}
 				class="mt-3 flex justify-end"
 			>
-				<Button outline type="submit" color="primary" class="px-4 py-2"
-					>Spiel abschlie&#223;en</Button
-				>
+				<Button outline type="submit" color="primary" class="px-4 py-2">
+					Spiel abschlie&#223;en
+				</Button>
 			</form>
 		</div>
 	{:else if !hasUpcomingRound && !allMandatorySolosDone}

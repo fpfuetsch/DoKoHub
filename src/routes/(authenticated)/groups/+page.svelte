@@ -71,8 +71,10 @@
 <Button
 	pill={false}
 	class="fixed right-6 bottom-6 z-50 mb-16 rounded-2xl p-2 shadow-lg"
-	onclick={() => (formModal = true)}><PlusOutline class="h-10 w-10" /></Button
+	onclick={() => (formModal = true)}
 >
+	<PlusOutline class="h-10 w-10" />
+</Button>
 
 <Modal bind:open={formModal} size="xs" autoclose={false}>
 	<form method="POST" action="?/create" use:enhance={handleGroupSubmit}>
