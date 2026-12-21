@@ -230,9 +230,9 @@
 									<QRCode
 										data={inviteUrl}
 										logoPath={logo}
-										waitForLogo
+										shouldWaitForLogo
 										logoSize={24}
-										haveGappedModules={true}
+										hasGappedModules={true}
 									/>
 								</div>
 								<Helper class="w-full text-center">
