@@ -172,42 +172,48 @@
 
 					{#if roundType.startsWith('HOCHZEIT')}
 						<div>
-							<Label class="mb-2 block text-xs text-gray-600 dark:text-gray-400"
-								>Hochzeitsvariante</Label
-							>
+							<Label class="mb-2 block text-xs text-gray-600 dark:text-gray-400">
+								Hochzeitsvariante
+							</Label>
 							<ButtonGroup class="w-full">
 								<Button
 									type="button"
 									color={roundType === RoundTypeEnum.HochzeitNormal ? 'secondary' : 'light'}
 									class={`flex-1 text-xs ${!canEditRounds ? 'cursor-not-allowed opacity-60' : ''}`}
 									disabled={!canEditRounds}
-									onclick={() => (roundType = RoundTypeEnum.HochzeitNormal)}>Normal</Button
+									onclick={() => (roundType = RoundTypeEnum.HochzeitNormal)}
 								>
+									Normal
+								</Button>
 
 								<Button
 									type="button"
 									color={roundType === RoundTypeEnum.HochzeitStill ? 'secondary' : 'light'}
 									class={`flex-1 text-xs ${!canEditRounds ? 'cursor-not-allowed opacity-60' : ''}`}
 									disabled={!canEditRounds}
-									onclick={() => (roundType = RoundTypeEnum.HochzeitStill)}>Still</Button
+									onclick={() => (roundType = RoundTypeEnum.HochzeitStill)}
 								>
+									Still
+								</Button>
 
 								<Button
 									type="button"
 									color={roundType === RoundTypeEnum.HochzeitUngeklaert ? 'secondary' : 'light'}
 									class={`flex-1 text-xs ${!canEditRounds ? 'cursor-not-allowed opacity-60' : ''}`}
 									disabled={!canEditRounds}
-									onclick={() => (roundType = RoundTypeEnum.HochzeitUngeklaert)}>Ungeklärt</Button
+									onclick={() => (roundType = RoundTypeEnum.HochzeitUngeklaert)}
 								>
+									Ungeklärt
+								</Button>
 							</ButtonGroup>
 						</div>
 					{:else if roundType.startsWith('SOLO')}
 						<div class="space-y-2">
 							{#if game.withMandatorySolos}
 								<div>
-									<Label class="mb-2 block text-xs text-gray-600 dark:text-gray-400"
-										>Pflichtsolo / Lustsolo</Label
-									>
+									<Label class="mb-2 block text-xs text-gray-600 dark:text-gray-400">
+										Pflichtsolo / Lustsolo
+									</Label>
 									<ButtonGroup class="w-full">
 										<Button
 											type="button"
@@ -219,8 +225,10 @@
 												(editingRoundId && !editingMandatorySolo && roundType.startsWith('SOLO'))
 											)}
 											class={`flex-1 ${!!(!canEditRounds || editingMandatorySolo || (editingRoundId && !editingMandatorySolo && roundType.startsWith('SOLO'))) ? 'cursor-not-allowed opacity-60' : ''}`}
-											onclick={() => (soloType = SoloTypeEnum.Pflicht)}>Pflicht</Button
+											onclick={() => (soloType = SoloTypeEnum.Pflicht)}
 										>
+											Pflicht
+										</Button>
 
 										<Button
 											type="button"
@@ -351,9 +359,9 @@
 			<div
 				class="rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-800/50"
 			>
-				<Label class="text-sm font-semibold text-gray-900 dark:text-white"
-					>Erreichte Augensumme</Label
-				>
+				<Label class="text-sm font-semibold text-gray-900 dark:text-white">
+					Erreichte Augensumme
+				</Label>
 				<div class="mt-3 space-y-3">
 					<div>
 						<Label class="mb-2 block text-xs text-gray-600 dark:text-gray-400">Team</Label>
@@ -386,9 +394,9 @@
 					</div>
 
 					<div>
-						<Label class="mb-2 block text-xs text-gray-600 dark:text-gray-400"
-							>{eyesTeam === TeamEnum.RE ? 'Re' : 'Kontra'} Augen</Label
-						>
+						<Label class="mb-2 block text-xs text-gray-600 dark:text-gray-400">
+							{eyesTeam === TeamEnum.RE ? 'Re' : 'Kontra'} Augen
+						</Label>
 						<input
 							type="number"
 							min="0"
@@ -437,10 +445,10 @@
 				<Label class="text-sm font-semibold text-gray-900 dark:text-white">Spielerteams</Label>
 				{#if game.participants.length === 5}
 					<p class="bold mt-2 mb-1 text-xs text-secondary-700 dark:text-secondary-200">
-						<strong
-							>{sortedParticipants[modalDealerPosition()]?.player?.displayName ?? 'Spieler'} setzt aus
-							(Geber)</strong
-						>
+						<strong>
+							{sortedParticipants[modalDealerPosition()]?.player?.displayName ?? 'Spieler'} setzt aus
+							(Geber)
+						</strong>
 					</p>
 				{/if}
 				<p class="mt-2 mb-3 text-xs text-gray-600 dark:text-gray-400">
@@ -542,9 +550,9 @@
 									<!-- An- und Absagen Section -->
 									<div>
 										<div class="mb-1 flex items-center justify-between">
-											<span class="text-xs font-medium text-gray-700 dark:text-gray-300"
-												>An/Absagen:</span
-											>
+											<span class="text-xs font-medium text-gray-700 dark:text-gray-300">
+												An/Absagen:
+											</span>
 											<Button
 												pill
 												size="xs"
@@ -569,9 +577,9 @@
 									{#if bonusesAllowed}
 										<div>
 											<div class="mb-1 flex items-center justify-between">
-												<span class="text-xs font-medium text-gray-700 dark:text-gray-300"
-													>Bonus:</span
-												>
+												<span class="text-xs font-medium text-gray-700 dark:text-gray-300">
+													Bonus:
+												</span>
 												<Button
 													pill
 													size="xs"
@@ -616,13 +624,18 @@
 
 			{#if canEditRounds}
 				<div class="mt-2 flex justify-end gap-3">
-					<Button type="button" color="light" disabled={isSubmitting} onclick={() => (open = false)}
-						>Abbrechen</Button
+					<Button
+						type="button"
+						color="light"
+						disabled={isSubmitting}
+						onclick={() => (open = false)}
 					>
+						Abbrechen
+					</Button>
 
-					<Button type="submit" disabled={isSubmitting}
-						>{isSubmitting ? 'Speichert...' : 'Speichern'}</Button
-					>
+					<Button type="submit" disabled={isSubmitting}>
+						{isSubmitting ? 'Speichert...' : 'Speichern'}
+					</Button>
 				</div>
 			{/if}
 		</div>

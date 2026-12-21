@@ -251,8 +251,10 @@
 						onclick={() => {
 							deleteModal = false;
 							deleteConfirmText = '';
-						}}>Abbrechen</Button
+						}}
 					>
+						Abbrechen
+					</Button>
 					<Button type="submit" disabled={deleteConfirmText !== 'löschen'}>Spiel löschen</Button>
 				</div>
 			</div>

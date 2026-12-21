@@ -264,11 +264,11 @@
 									{#if game.participants.length === 0}
 										<span class="italic">Keine Spieler hinzugefügt</span>
 									{:else}
-										<span
-											>{game.participants
+										<span>
+											{game.participants
 												.map((p) => p.player?.displayName ?? 'Unbekannt')
-												.join(', ')}</span
-										>
+												.join(', ')}
+										</span>
 									{/if}
 								</div>
 							{/if}
@@ -305,8 +305,10 @@
 	pill={false}
 	class="fixed right-6 bottom-6 z-50 rounded-2xl p-2 shadow-lg"
 	disabled={!canCreateGame}
-	onclick={() => (gameModal = true)}><PlusOutline class="h-10 w-10" /></Button
+	onclick={() => (gameModal = true)}
 >
+	<PlusOutline class="h-10 w-10" />
+</Button>
 
 <Modal bind:open={gameModal} size="xs" autoclose={false}>
 	<form method="POST" action="?/create" use:enhance={handleGameSubmit}>
@@ -360,8 +362,10 @@
 						<Button
 							color={maxRoundCount === option.value ? 'secondary' : 'light'}
 							class="flex-1 "
-							onclick={() => (maxRoundCount = option.value)}>{option.label}</Button
+							onclick={() => (maxRoundCount = option.value)}
 						>
+							{option.label}
+						</Button>
 					{/each}
 				</ButtonGroup>
 			</div>
@@ -413,9 +417,9 @@
 									<div class="w-full border-t border-gray-300 dark:border-gray-600"></div>
 								</div>
 								<div class="relative flex justify-center text-xs">
-									<span class="bg-white px-2 text-gray-500 dark:bg-gray-900 dark:text-gray-400"
-										>Nicht ausgewählt</span
-									>
+									<span class="bg-white px-2 text-gray-500 dark:bg-gray-900 dark:text-gray-400">
+										Nicht ausgewählt
+									</span>
 								</div>
 							</div>
 						{/if}

@@ -40,10 +40,10 @@
 						{#if errors.displayName}
 							<Helper color="red">{errors.displayName}</Helper>
 						{/if}
-						<Helper
-							>Dein Anzeigename wird in Gruppen und Statistiken verwendet. Du kannst ihn jederzeit
-							in deinem Profil ändern.</Helper
-						>
+						<Helper>
+							Dein Anzeigename wird in Gruppen und Statistiken verwendet. Du kannst ihn jederzeit in
+							deinem Profil ändern.
+						</Helper>
 					</div>
 
 					<div class="flex justify-end">

@@ -112,9 +112,9 @@
 				class="flex items-center justify-between gap-3 rounded-lg border border-gray-200 bg-white p-3 dark:border-gray-700 dark:bg-gray-800"
 			>
 				<div class="flex items-center space-x-4">
-					<Avatar class="bg-secondary text-white"
-						>{player.displayName.charAt(0).toUpperCase()}</Avatar
-					>
+					<Avatar class="bg-secondary text-white">
+						{player.displayName.charAt(0).toUpperCase()}
+					</Avatar>
 					<div class="space-y-1 font-medium dark:text-white">
 						<div class="text-gray-900 dark:text-white">
 							{player.displayName}
@@ -235,9 +235,9 @@
 										haveGappedModules={true}
 									/>
 								</div>
-								<Helper class="w-full text-center"
-									>Lass andere Spieler den QR-Code scannen, um der Gruppe beizutreten.</Helper
-								>
+								<Helper class="w-full text-center">
+									Lass andere Spieler den QR-Code scannen, um der Gruppe beizutreten.
+								</Helper>
 							</div>
 						{:else}
 							<div class="flex items-center justify-end gap-2">
@@ -253,9 +253,9 @@
 										/>
 										<Clipboard color="secondary" bind:value={inviteClipboardValue}>
 											{#snippet children(success)}
-												<Tooltip class="whitespace-nowrap"
-													>{success ? 'Kopiert' : 'Kopieren'}</Tooltip
-												>
+												<Tooltip class="whitespace-nowrap">
+													{success ? 'Kopiert' : 'Kopieren'}
+												</Tooltip>
 												{#if success}
 													<CheckOutline class="h-4 w-4" />
 												{:else}
@@ -264,10 +264,10 @@
 											{/snippet}
 										</Clipboard>
 									</ButtonGroup>
-									<Helper
-										>Teile diesen Link mit den anderen Spielern, damit sie der Gruppe beitreten
-										können.</Helper
-									>
+									<Helper>
+										Teile diesen Link mit den anderen Spielern, damit sie der Gruppe beitreten
+										können.
+									</Helper>
 								</div>
 							</div>
 						{/if}
@@ -438,10 +438,10 @@
 					aria-label="Gib den Namen des lokalen Spielers ein, um zu übernehmen"
 					placeholder="Name des lokalen Spielers eingeben..."
 				/>
-				<Helper
-					>Gib den Namen des lokalen Spielers <strong>{playerToTakeover?.displayName}</strong> ein, um
-					die Übernahme zu bestätigen.</Helper
-				>
+				<Helper>
+					Gib den Namen des lokalen Spielers <strong>{playerToTakeover?.displayName}</strong> ein, um
+					die Übernahme zu bestätigen.
+				</Helper>
 			</div>
 			<div class="mt-4 flex justify-end gap-4">
 				<Button
@@ -451,11 +451,13 @@
 						takeoverModal = false;
 						playerToTakeover = null;
 						takeoverConfirmText = '';
-					}}>Abbrechen</Button
+					}}
 				>
-				<Button type="submit" disabled={takeoverConfirmText !== playerToTakeover?.displayName}
-					>Übernehmen</Button
-				>
+					Abbrechen
+				</Button>
+				<Button type="submit" disabled={takeoverConfirmText !== playerToTakeover?.displayName}>
+					Übernehmen
+				</Button>
 			</div>
 		</form>
 	</div>
@@ -515,8 +517,10 @@
 						renamerModal = false;
 						playerToRename = null;
 						renameInput = '';
-					}}>Abbrechen</Button
+					}}
 				>
+					Abbrechen
+				</Button>
 				<Button type="submit" disabled={renameInput.trim() === ''}>Umbenennen</Button>
 			</div>
 		</form>
@@ -569,11 +573,11 @@
 						autocomplete="off"
 						aria-label="Gib den Namen des Spielers ein, um zu bestätigen"
 					/>
-					<Helper
-						>Bestätige, indem du den Namen des Spielers <strong
-							>{playerToDelete?.displayName}</strong
-						> eingibst.</Helper
-					>
+					<Helper>
+						Bestätige, indem du den Namen des Spielers <strong>
+							{playerToDelete?.displayName}
+						</strong> eingibst.
+					</Helper>
 				</div>
 				<div class="flex justify-end gap-4">
 					<Button
@@ -582,8 +586,10 @@
 							confirmDeleteModal = false;
 							playerToDelete = null;
 							deleteConfirmText = '';
-						}}>Abbrechen</Button
+						}}
 					>
+						Abbrechen
+					</Button>
 					<Button
 						color="red"
 						type="submit"
@@ -631,9 +637,9 @@
 						autocomplete="off"
 						aria-label="Gib den Namen der Gruppe ein, um zu bestätigen"
 					/>
-					<Helper
-						>Bestätige, indem du den Gruppennamen <strong>{data.group?.name}</strong> eingibst.</Helper
-					>
+					<Helper>
+						Bestätige, indem du den Gruppennamen <strong>{data.group?.name}</strong> eingibst.
+					</Helper>
 				</div>
 				<div class="flex justify-end gap-4">
 					<Button
@@ -641,8 +647,10 @@
 						onclick={() => {
 							confirmLeaveModal = false;
 							leaveConfirmText = '';
-						}}>Abbrechen</Button
+						}}
 					>
+						Abbrechen
+					</Button>
 					<Button color="red" type="submit" disabled={leaveConfirmText !== data.group?.name}>
 						Gruppe verlassen
 					</Button>
