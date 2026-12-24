@@ -127,7 +127,7 @@
 			</Button>
 			<Dropdown simple triggeredBy="#game-menu">
 				<DropdownItem
-					href="https://doko-verband.de/wp-content/uploads/2024/09/Turnierspielregeln-Stand-2024-02-24.pdf"
+					href="https://doko-verband.de/shared-files/11534/?Turnierspielregeln-Stand-2026-02-21.pdf"
 					target="_blank"
 					rel="noopener noreferrer"
 					class="list-none"
