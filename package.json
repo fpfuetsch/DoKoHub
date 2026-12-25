@@ -25,7 +25,7 @@
 	},
 	"devDependencies": {
 		"@castlenine/svelte-qrcode": "^4.0.2",
-		"@electric-sql/pglite": "^0.5.16",
+		"@electric-sql/pglite": "^0.6.4",
 		"@sveltejs/adapter-auto": "^8.0.1",
 		"@sveltejs/adapter-node": "^6.0.8",
 		"@sveltejs/kit": "^3.4.0",
