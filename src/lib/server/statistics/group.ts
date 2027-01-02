@@ -1,4 +1,5 @@
 import { error } from '@sveltejs/kit';
+import { gameIsInStatisticsDateRange, type StatisticsDateRange } from './date-range.js';
 import { CallType, RoundType } from '#lib/domain/enums.js';
 import type { Game } from '#lib/domain/game.js';
 import { generateDistinctColorPalette } from '#lib/utils/colors.js';
@@ -714,11 +715,13 @@ function calculateGroupOnlyStatistics(
 export async function getGroupStatistics({
 	principalId,
 	groupId,
-	gameRepo
+	gameRepo,
+	dateRange
 }: {
 	principalId: string;
 	groupId: string;
 	gameRepo?: any;
+	dateRange?: StatisticsDateRange;
 }): Promise<GroupStatistics> {
 	const { GameRepository } = await import('#lib/server/repositories/game.js');
 	const repo = gameRepo || new GameRepository(principalId);
@@ -731,6 +734,7 @@ export async function getGroupStatistics({
 	// Fetch full game objects
 	const fullGames: Game[] = [];
 	for (const gameStub of gamesResult.value) {
+		if (!gameIsInStatisticsDateRange(gameStub, dateRange)) continue;
 		const gameResult = await repo.getById(gameStub.id, groupId);
 		if (gameResult.ok) {
 			fullGames.push(gameResult.value);

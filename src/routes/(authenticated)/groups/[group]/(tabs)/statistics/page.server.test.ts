@@ -106,6 +106,29 @@ describe('statistics page load', () => {
 		expect(result.finishedGamesCount).toBe(2);
 	});
 
+	it('counts only finished games in the selected range', async () => {
+		requireUserOrRedirectToLoginMock.mockReturnValue({ id: 'u1' });
+		listByGroupMock.mockResolvedValue({
+			ok: true,
+			value: [
+				{ createdAt: new Date('2026-01-01T00:00:00Z'), isFinished: () => true },
+				{ createdAt: new Date('2026-02-01T00:00:00Z'), isFinished: () => true }
+			]
+		});
+		getGroupStatisticsMock.mockResolvedValue({});
+		const result: any = await load({
+			params: { group: 'g1' },
+			locals: {},
+			url: new URL('http://localhost/?start=2026-01-01T00:00:00.000Z&end=2026-02-01T00:00:00.000Z')
+		} as any);
+		expect(result.finishedGamesCount).toBe(1);
+		expect(getGroupStatisticsMock).toHaveBeenCalledWith(
+			expect.objectContaining({
+				dateRange: { start: new Date('2026-01-01Z'), end: new Date('2026-02-01Z') }
+			})
+		);
+	});
+
 	it('ignores items without isFinished', async () => {
 		const user = { id: 'u1', name: 'Alice' };
 		requireUserOrRedirectToLoginMock.mockReturnValue(user);

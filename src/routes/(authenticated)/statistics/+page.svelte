@@ -3,6 +3,7 @@
 	import { Alert } from 'flowbite-svelte';
 	import { InfoCircleSolid } from 'flowbite-svelte-icons';
 	import StatsCard from '#lib/components/StatsCard.svelte';
+	import StatisticsDateRange from '#lib/components/StatisticsDateRange.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -10,20 +11,29 @@
 	let error: any = $state(null);
 
 	$effect(() => {
+		let active = true;
+		stats = null;
+		error = null;
 		data.statsPromise
 			.then((calculated: any) => {
+				if (!active) return;
 				stats = calculated;
 				error = null;
 			})
 			.catch((err: any) => {
+				if (!active) return;
 				console.error('Failed to load statistics:', err);
 				error = err;
 				stats = null;
 			});
+		return () => {
+			active = false;
+		};
 	});
 </script>
 
 <div class="mx-auto max-w-7xl">
+	<StatisticsDateRange />
 	{#if error}
 		<Alert color="secondary" class="mx-auto mb-8 w-full max-w-xl">
 			{#snippet icon()}
@@ -37,9 +47,10 @@
 			{#snippet icon()}
 				<InfoCircleSolid class="h-5 w-5" />
 			{/snippet}
-			<span class="font-medium">Noch keine Spiele gespielt.</span>
+			<span class="font-medium">Keine Spiele im ausgewählten Zeitraum.</span>
 			<div>
-				Statistische Daten werden angezeigt, sobald du an deinem ersten Spiel teilgenommen hast.
+				Statistische Daten werden angezeigt, sobald du in diesem Zeitraum an einem Spiel
+				teilgenommen hast.
 			</div>
 		</Alert>
 	{:else}
