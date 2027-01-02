@@ -28,6 +28,7 @@ import {
 } from './game';
 import { mergeGameAggregates } from './group';
 import { increment } from './shared';
+import { gameIsInStatisticsDateRange, type StatisticsDateRange } from './date-range.js';
 
 /**
  * Player-specific statistics across all groups and games
@@ -371,9 +372,11 @@ function createEmptyAggregates(): GameAggregates {
  * Fetch and calculate player statistics from all groups
  */
 export async function getPlayerStatistics({
-	principalId
+	principalId,
+	dateRange
 }: {
 	principalId: string;
+	dateRange?: StatisticsDateRange;
 }): Promise<PlayerStatistics> {
 	const { GroupRepository } = await import('#lib/server/repositories/group.js');
 	const { GameRepository } = await import('#lib/server/repositories/game.js');
@@ -399,6 +402,7 @@ export async function getPlayerStatistics({
 		if (gamesResult.ok) {
 			// Fetch full game data with rounds
 			for (const gameStub of gamesResult.value) {
+				if (!gameIsInStatisticsDateRange(gameStub, dateRange)) continue;
 				const gameResult = await gameRepo.getById(gameStub.id, group.id);
 				if (gameResult.ok) {
 					allGames.push(gameResult.value);

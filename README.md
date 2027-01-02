@@ -60,6 +60,7 @@ Developed based on the official "Tunierspielregeln" (tournament rules) of the "G
 ### Statistics & Analytics
 
 - View stats per game, per group or personal stats
+- Filter group and personal statistics by game start date with custom or suggested date ranges
 - Point accumulation charts showing cumulative scores per player across rounds
 - Team distribution (Re vs. Kontra participation)
 - Win/loss records per player
